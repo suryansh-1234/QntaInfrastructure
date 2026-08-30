@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="QntaInfrastructure - Infrastructure and service portal for QntaTechnologies."
+    >
+
+    <meta name="theme-color" content="#070a10">
+
+    <title>QntaInfrastructure 5.0</title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 50% -20%,
+                    #172642 0%,
+                    #0b1019 42%,
+                    #06080d 75%
+                );
+
+            color: #f5f7fb;
+
+            line-height: 1.5;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        :root {
+            --bg: #070a10;
+
+            --panel:
+                rgba(255, 255, 255, 0.045);
+
+            --panel-hover:
+                rgba(255, 255, 255, 0.075);
+
+            --border:
+                rgba(255, 255, 255, 0.09);
+
+            --border-hover:
+                rgba(108, 160, 255, 0.45);
+
+            --text: #f5f7fb;
+
+            --muted: #8d99ab;
+
+            --muted-2: #667286;
+
+            --blue: #5d91ff;
+
+            --blue-bright: #79a5ff;
+
+            --green: #48d597;
+
+            --yellow: #f1c75b;
+
+            --red: #ff6262;
+
+            --radius: 18px;
+        }
+
+
+        /* =====================================================
+           BACKGROUND GRID
+        ===================================================== */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 70%
+                );
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+            width: min(
+                1180px,
+                calc(100% - 36px)
+            );
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        .navbar {
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            height: 72px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.07);
+
+            background:
+                rgba(7,10,16,0.72);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+        }
+
+        .nav-inner {
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.5px;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f82ff,
+                    #755fff
+                );
+
+            box-shadow:
+                0 8px 25px
+                rgba(70,110,255,0.25);
+
+            position: relative;
+        }
+
+        .brand-mark::before {
+            content: "";
+
+            width: 13px;
+            height: 13px;
+
+            border:
+                2px solid white;
+
+            transform:
+                rotate(45deg);
+        }
+
+        .brand-text {
+            font-size: 16px;
+        }
+
+        .brand-version {
+            color: var(--muted);
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-left: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition:
+                color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-status {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 12px;
+
+            border-radius: 999px;
+
+            border:
+                1px solid
+                rgba(72,213,151,0.2);
+
+            background:
+                rgba(72,213,151,0.07);
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                currentColor;
+
+            box-shadow:
+                0 0 10px
+                currentColor;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            padding:
+                82px 0 55px;
+
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color:
+                var(--blue-bright);
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.6px;
+
+            margin-bottom: 18px;
+        }
+
+        .eyebrow-line {
+            width: 25px;
+            height: 1px;
+
+            background:
+                var(--blue);
+        }
+
+        .hero h1 {
+            font-size:
+                clamp(40px, 7vw, 72px);
+
+            line-height: 1.02;
+
+            letter-spacing: -3px;
+
+            font-weight: 850;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff 15%,
+                    #9cbcff 65%,
+                    #688dff
+                );
+
+            -webkit-background-clip:
+                text;
+
+            background-clip:
+                text;
+
+            color:
+                transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            margin:
+                20px auto 0;
+
+            color:
+                var(--muted);
+
+            font-size: 16px;
+        }
+
+        .hero-status {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-top: 27px;
+
+            padding: 10px 16px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(72,213,151,0.07);
+
+            border:
+                1px solid
+                rgba(72,213,151,0.2);
+
+            color:
+                var(--green);
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           SECTIONS
+        ===================================================== */
+
+        .section {
+            margin-top: 38px;
+        }
+
+        .section-header {
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 14px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.2px;
+        }
+
+        .section-description {
+            color:
+                var(--muted-2);
+
+            font-size: 12px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           METRICS
+        ===================================================== */
+
+        .metrics {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+        .metric {
+            padding: 22px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                var(--panel);
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .metric:hover {
+            transform:
+                translateY(-3px);
+
+            background:
+                var(--panel-hover);
+
+            border-color:
+                var(--border-hover);
+        }
+
+        .metric-label {
+            color:
+                var(--muted);
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .metric-value {
+            margin-top: 7px;
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+        .metric-sub {
+            color:
+                var(--muted-2);
+
+            font-size: 11px;
+
+            margin-top: 3px;
+        }
+
+        .metric-good {
+            color:
+                var(--green);
+        }
+
+
+        /* =====================================================
+           SERVICE / CREATION CARDS
+        ===================================================== */
+
+        .services {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+        }
+
+        .service {
+            position: relative;
+
+            padding: 24px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                var(--panel);
+
+            overflow: hidden;
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .service:hover {
+            transform:
+                translateY(-4px);
+
+            border-color:
+                var(--border-hover);
+
+            background:
+                var(--panel-hover);
+        }
+
+        .service::after {
+            content: "";
+
+            position: absolute;
+
+            width: 130px;
+            height: 130px;
+
+            right: -60px;
+            top: -60px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(90,140,255,0.08);
+
+            filter:
+                blur(20px);
+
+            pointer-events:
+                none;
+        }
+
+        .service-top {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+        }
+
+        .service-icon {
+            width: 46px;
+            height: 46px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(80,130,255,0.2),
+                    rgba(110,85,255,0.2)
+                );
+
+            border:
+                1px solid
+                rgba(100,140,255,0.15);
+
+            position: relative;
+        }
+
+
+        /* AI icon */
+
+        .icon-ai::before {
+            content: "";
+
+            width: 17px;
+            height: 17px;
+
+            border:
+                2px solid
+                var(--blue-bright);
+
+            border-radius: 50%;
+        }
+
+        .icon-ai::after {
+            content: "";
+
+            position: absolute;
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+
+            background:
+                var(--blue-bright);
+        }
+
+
+        /* Documentation icon */
+
+        .icon-docs::before {
+            content: "";
+
+            width: 19px;
+            height: 24px;
+
+            border:
+                2px solid
+                var(--blue-bright);
+
+            border-radius: 3px;
+        }
+
+        .icon-docs::after {
+            content: "";
+
+            position: absolute;
+
+            width: 11px;
+            height: 2px;
+
+            background:
+                var(--blue-bright);
+
+            box-shadow:
+                0 6px 0
+                var(--blue-bright),
+
+                0 12px 0
+                var(--blue-bright);
+        }
+
+
+        /* User / Attendance icon */
+
+        .icon-user::before {
+            content: "";
+
+            position: absolute;
+
+            width: 11px;
+            height: 11px;
+
+            border:
+                2px solid
+                var(--blue-bright);
+
+            border-radius: 50%;
+
+            top: 9px;
+        }
+
+        .icon-user::after {
+            content: "";
+
+            position: absolute;
+
+            width: 22px;
+            height: 11px;
+
+            border:
+                2px solid
+                var(--blue-bright);
+
+            border-bottom: 0;
+
+            border-radius:
+                14px 14px 0 0;
+
+            bottom: 8px;
+        }
+
+
+        /* Creation icon */
+
+        .icon-creation::before {
+            content: "";
+
+            width: 19px;
+            height: 19px;
+
+            border:
+                2px solid
+                var(--blue-bright);
+
+            border-radius: 5px;
+
+            transform:
+                rotate(45deg);
+        }
+
+        .icon-creation::after {
+            content: "";
+
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            border:
+                2px solid
+                var(--blue-bright);
+
+            border-radius: 50%;
+        }
+
+
+        .service-status {
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color:
+                var(--green);
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .service-status .status-dot {
+            width: 6px;
+            height: 6px;
+        }
+
+        .service h3 {
+            margin-top: 20px;
+
+            font-size: 20px;
+        }
+
+        .service p {
+            color:
+                var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-top: 7px;
+
+            min-height: 42px;
+        }
+
+        .service-bottom {
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 12px;
+
+            margin-top: 23px;
+        }
+
+        .service-url {
+            color:
+                var(--muted-2);
+
+            font-size: 10px;
+
+            max-width: 190px;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+        .open-button {
+            padding:
+                9px 13px;
+
+            border-radius: 9px;
+
+            background:
+                #286cff;
+
+            color:
+                white;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .open-button:hover {
+            background:
+                #4a80ff;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =====================================================
+           INFRASTRUCTURE
+        ===================================================== */
+
+        .infra-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+        }
+
+        .infra-card {
+            padding: 20px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,0.035);
+        }
+
+        .infra-top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+        }
+
+        .infra-name {
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+        .infra-state {
+            color:
+                var(--green);
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+        }
+
+        .infra-line {
+            height: 4px;
+
+            margin-top: 15px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            overflow: hidden;
+        }
+
+        .infra-line span {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            border-radius: inherit;
+
+            background:
+                var(--green);
+
+            box-shadow:
+                0 0 10px
+                rgba(72,213,151,0.3);
+        }
+
+
+        /* =====================================================
+           LOWER GRID
+        ===================================================== */
+
+        .lower-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 0.7fr;
+
+            gap: 16px;
+        }
+
+
+        /* =====================================================
+           PANELS
+        ===================================================== */
+
+        .panel {
+            padding: 24px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                var(--panel);
+        }
+
+
+        /* =====================================================
+           ACTIVITY
+        ===================================================== */
+
+        .activity {
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+
+            gap: 14px;
+
+            padding: 14px 0;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.06);
+        }
+
+        .activity-item:last-child {
+            border-bottom: 0;
+        }
+
+        .activity-marker {
+            width: 8px;
+            height: 8px;
+
+            flex-shrink: 0;
+
+            margin-top: 6px;
+
+            border-radius: 50%;
+
+            background:
+                var(--green);
+
+            box-shadow:
+                0 0 9px
+                rgba(72,213,151,0.5);
+        }
+
+        .activity-text {
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .activity-time {
+            color:
+                var(--muted-2);
+
+            font-size: 10px;
+
+            margin-top: 2px;
+        }
+
+
+        /* =====================================================
+           VERSION
+        ===================================================== */
+
+        .version {
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content:
+                space-between;
+        }
+
+        .version-number {
+            margin-top: 17px;
+
+            font-size: 42px;
+
+            font-weight: 850;
+
+            letter-spacing: -2px;
+        }
+
+        .version-info {
+            color:
+                var(--muted);
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            margin-top: 6px;
+        }
+
+        .version-badge {
+            display: inline-block;
+
+            width: fit-content;
+
+            margin-top: 20px;
+
+            padding: 7px 11px;
+
+            border-radius: 8px;
+
+            background:
+                rgba(90,140,255,0.1);
+
+            border:
+                1px solid
+                rgba(90,140,255,0.18);
+
+            color:
+                var(--blue-bright);
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.8px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            margin-top: 65px;
+
+            padding:
+                30px 0 35px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.07);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            color:
+                var(--muted-2);
+
+            font-size: 11px;
+        }
+
+        .footer-brand {
+            color:
+                var(--muted);
+
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+
+            gap: 20px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ===================================================== */
+
+        @keyframes pulse {
+
+            0% {
+                box-shadow:
+                    0 0 0 0
+                    rgba(72,213,151,0.35);
+            }
+
+            70% {
+                box-shadow:
+                    0 0 0 7px
+                    rgba(72,213,151,0);
+            }
+
+            100% {
+                box-shadow:
+                    0 0 0 0
+                    rgba(72,213,151,0);
+            }
+        }
+
+        .hero-status .status-dot {
+            animation:
+                pulse 2s infinite;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .services {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .metrics {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .services {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .infra-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .lower-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .container {
+                width:
+                    calc(100% - 24px);
+            }
+
+            .navbar {
+                height: 64px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding:
+                    65px 0 40px;
+            }
+
+            .hero h1 {
+                letter-spacing:
+                    -2px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .metrics {
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap: 10px;
+            }
+
+            .metric {
+                padding: 17px;
+            }
+
+            .metric-value {
+                font-size: 23px;
+            }
+
+            .section-header {
+                align-items:
+                    flex-start;
+            }
+
+            footer {
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap: 15px;
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            .metrics {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .brand-version {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="container nav-inner">
+
+
+            <a
+                href="#top"
+                class="brand"
+            >
+
+                <span class="brand-mark"></span>
+
+                <span class="brand-text">
+
+                    QntaInfrastructure
+
+                    <span class="brand-version">
+                        5.0
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <div class="nav-links">
+
+                <a href="#services">
+                    Services
+                </a>
+
+                <a href="#infrastructure">
+                    Infrastructure
+                </a>
+
+                <a href="#creations">
+                    Creations
+                </a>
+
+                <a href="#activity">
+                    Activity
+                </a>
+
+            </div>
+
+
+            <div class="nav-status">
+
+                <span class="status-dot"></span>
+
+                Operational
+
+            </div>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <main id="top">
+
+
+        <div class="container">
+
+
+            <!-- =================================================
+                 HERO
+            ================================================== -->
+
+            <section class="hero">
+
+
+                <div class="eyebrow">
+
+                    <span class="eyebrow-line"></span>
+
+                    QntaTechnologies
+
+                    <span class="eyebrow-line"></span>
+
+                </div>
+
+
+                <h1>
+                    QntaInfrastructure
+                </h1>
+
+
+                <p>
+                    The infrastructure and service status portal
+                    powering the QntaTechnologies ecosystem.
+                </p>
+
+
+                <div class="hero-status">
+
+                    <span class="status-dot"></span>
+
+                    All systems operational
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 SYSTEM OVERVIEW
+            ================================================== -->
+
+            <section class="section">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <div class="section-title">
+                            System Overview
+                        </div>
+
+                        <div class="section-description">
+                            Current infrastructure status
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metrics">
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Active Services
+                        </div>
+
+                        <div class="metric-value">
+                            3
+                        </div>
+
+                        <div class="metric-sub metric-good">
+                            All operational
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            System Uptime
+                        </div>
+
+                        <div class="metric-value">
+                            99.9%
+                        </div>
+
+                        <div class="metric-sub">
+                            Infrastructure availability
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Response Time
+                        </div>
+
+                        <div class="metric-value">
+                            142 ms
+                        </div>
+
+                        <div class="metric-sub">
+                            Average service response
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-label">
+                            Infrastructure
+                        </div>
+
+                        <div class="metric-value">
+                            v5.0
+                        </div>
+
+                        <div class="metric-sub metric-good">
+                            Current release
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 SERVICES
+            ================================================== -->
+
+            <section
+                class="section"
+                id="services"
+            >
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <div class="section-title">
+                            Services
+                        </div>
+
+                        <div class="section-description">
+                            QntaTechnologies services
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="services">
+
+
+                    <!-- QntaAI -->
+
+                    <article class="service">
+
+
+                        <div class="service-top">
+
+
+                            <div
+                                class="service-icon icon-ai"
+                            >
+                            </div>
+
+
+                            <div class="service-status">
+
+                                <span class="status-dot"></span>
+
+                                Operational
+
+                            </div>
+
+
+                        </div>
+
+
+                        <h3>
+                            QntaAI
+                        </h3>
+
+
+                        <p>
+                            The QntaTechnologies artificial
+                            intelligence platform.
+                        </p>
+
+
+                        <div class="service-bottom">
+
+
+                            <span class="service-url">
+                                qntaai.onrender.com
+                            </span>
+
+
+                            <a
+                                class="open-button"
+                                href="https://qntaai.onrender.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Open
+                            </a>
+
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <!-- Documentation -->
+
+                    <article class="service">
+
+
+                        <div class="service-top">
+
+
+                            <div
+                                class="service-icon icon-docs"
+                            >
+                            </div>
+
+
+                            <div class="service-status">
+
+                                <span class="status-dot"></span>
+
+                                Operational
+
+                            </div>
+
+
+                        </div>
+
+
+                        <h3>
+                            Documentation
+                        </h3>
+
+
+                        <p>
+                            Technical documentation and
+                            information for QntaAI.
+                        </p>
+
+
+                        <div class="service-bottom">
+
+
+                            <span class="service-url">
+                                QntaAI Official Documentation
+                            </span>
+
+
+                            <a
+                                class="open-button"
+                                href="https://suryans-1234.github.io/QntaAI-Official-Documentation"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Open
+                            </a>
+
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <!-- Attendance -->
+
+                    <article class="service">
+
+
+                        <div class="service-top">
+
+
+                            <div
+                                class="service-icon icon-user"
+                            >
+                            </div>
+
+
+                            <div class="service-status">
+
+                                <span class="status-dot"></span>
+
+                                Operational
+
+                            </div>
+
+
+                        </div>
+
+
+                        <h3>
+                            Attendance
+                        </h3>
+
+
+                        <p>
+                            QntaTechnologies member attendance
+                            management system.
+                        </p>
+
+
+                        <div class="service-bottom">
+
+
+                            <span class="service-url">
+                                qntaai-attendance.onrender.com
+                            </span>
+
+
+                            <a
+                                class="open-button"
+                                href="https://qntaai-attendance.onrender.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Open
+                            </a>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 INFRASTRUCTURE
+            ================================================== -->
+
+            <section
+                class="section"
+                id="infrastructure"
+            >
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <div class="section-title">
+                            Infrastructure
+                        </div>
+
+                        <div class="section-description">
+                            Core platform components
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="infra-grid">
+
+
+                    <div class="infra-card">
+
+                        <div class="infra-top">
+
+                            <span class="infra-name">
+                                API Layer
+                            </span>
+
+                            <span class="infra-state">
+                                Online
+                            </span>
+
+                        </div>
+
+
+                        <div class="infra-line">
+                            <span></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="infra-card">
+
+                        <div class="infra-top">
+
+                            <span class="infra-name">
+                                Application Services
+                            </span>
+
+                            <span class="infra-state">
+                                Online
+                            </span>
+
+                        </div>
+
+
+                        <div class="infra-line">
+                            <span></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="infra-card">
+
+                        <div class="infra-top">
+
+                            <span class="infra-name">
+                                Web Infrastructure
+                            </span>
+
+                            <span class="infra-state">
+                                Online
+                            </span>
+
+                        </div>
+
+
+                        <div class="infra-line">
+                            <span></span>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ADDITIONAL CREATIONS
+            ================================================== -->
+
+            <section
+                class="section"
+                id="creations"
+            >
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <div class="section-title">
+                            Additional Creations
+                        </div>
+
+                        <div class="section-description">
+                            Other projects and creations
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="services">
+
+
+                    <!-- Blog -->
+
+                    <article class="service">
+
+
+                        <div class="service-top">
+
+
+                            <div
+                                class="service-icon icon-creation"
+                            >
+                            </div>
+
+
+                            <div class="service-status">
+
+                                <span class="status-dot"></span>
+
+                                Available
+
+                            </div>
+
+
+                        </div>
+
+
+                        <h3>
+                            My First Blog
+                        </h3>
+
+
+                        <p>
+                            A blog documenting the journey of
+                            building a first blog from Android.
+                        </p>
+
+
+                        <div class="service-bottom">
+
+
+                            <span class="service-url">
+                                suryans123.blogspot.com
+                            </span>
+
+
+                            <a
+                                class="open-button"
+                                href="https://suryans123.blogspot.com/2026/08/building-my-first-blog-from-android.html"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Open
+                            </a>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ACTIVITY + VERSION
+            ================================================== -->
+
+            <section
+                class="section"
+                id="activity"
+            >
+
+
+                <div class="lower-grid">
+
+
+                    <!-- Activity -->
+
+                    <div class="panel">
+
+
+                        <div class="section-title">
+                            Recent Activity
+                        </div>
+
+
+                        <div class="section-description">
+                            Latest infrastructure events
+                        </div>
+
+
+                        <div class="activity">
+
+
+                            <div class="activity-item">
+
+                                <span class="activity-marker">
+                                </span>
+
+
+                                <div>
+
+                                    <div class="activity-text">
+                                        QntaInfrastructure 5.0 deployed
+                                    </div>
+
+                                    <div class="activity-time">
+                                        Latest deployment
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <span class="activity-marker">
+                                </span>
+
+
+                                <div>
+
+                                    <div class="activity-text">
+                                        QntaAI service operational
+                                    </div>
+
+                                    <div class="activity-time">
+                                        Service health check
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <span class="activity-marker">
+                                </span>
+
+
+                                <div>
+
+                                    <div class="activity-text">
+                                        Documentation endpoint available
+                                    </div>
+
+                                    <div class="activity-time">
+                                        Endpoint check
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <span class="activity-marker">
+                                </span>
+
+
+                                <div>
+
+                                    <div class="activity-text">
+                                        Additional Creations updated
+                                    </div>
+
+                                    <div class="activity-time">
+                                        Project registry update
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <span class="activity-marker">
+                                </span>
+
+
+                                <div>
+
+                                    <div class="activity-text">
+                                        Infrastructure systems online
+                                    </div>
+
+                                    <div class="activity-time">
+                                        System health check
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- Version -->
+
+                    <div class="panel version">
+
+
+                        <div>
+
+                            <div class="section-title">
+                                Platform Version
+                            </div>
+
+
+                            <div class="version-number">
+                                5.0
+                            </div>
+
+
+                            <div class="version-info">
+                                QntaInfrastructure<br>
+                                QntaTechnologies ecosystem<br>
+                                Production portal
+                            </div>
+
+                        </div>
+
+
+                        <span class="version-badge">
+                            STABLE RELEASE
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <div class="container">
+
+
+        <footer>
+
+
+            <div class="footer-brand">
+                QntaTechnologies
+            </div>
+
+
+            <div>
+                QntaInfrastructure 5.0
+            </div>
+
+
+            <div class="footer-links">
+
+
+                <a
+                    href="https://suryans-1234.github.io/QntaAI-Official-Documentation"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Documentation
+                </a>
+
+
+                <a
+                    href="https://qntaai.onrender.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    QntaAI
+                </a>
+
+
+                <a
+                    href="https://suryans123.blogspot.com/2026/08/building-my-first-blog-from-android.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Blog
+                </a>
+
+
+            </div>
+
+
+        </footer>
+
+
+    </div>
+
+
+</body>
+
+</html>
